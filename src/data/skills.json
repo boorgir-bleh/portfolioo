@@ -1,0 +1,6 @@
+[
+  { "group": "Languages", "icon": "code", "items": ["Python", "Java", "SQL"] },
+  { "group": "AI / ML", "icon": "spark", "items": ["LLMs", "RAG", "Prompt Engineering", "Speech Interfaces (STT/TTS)"] },
+  { "group": "Tools & Databases", "icon": "wrench", "items": ["Git / GitHub", "MySQL", "REST APIs", "Ollama"] },
+  { "group": "CS Fundamentals", "icon": "layers", "items": ["Data Structures & Algorithms", "OOP", "DBMS"] }
+]

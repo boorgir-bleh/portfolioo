@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Dark mode follows a "dark" class on <html> (dark is the default; the toggle switches to light) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Light theme */
+  --color-accent: #0e7490;        /* deep cyan: accent on light backgrounds */
+  --color-accent-hover: #155e75;
+  --color-accent-soft: #cffafe;
+  --color-paper: #f3f6f9;         /* light background */
+  --color-paper-deep: #e2e8f0;
+  --color-ink: #0b1220;           /* text on light */
+
+  /* Dark theme (default) */
+  --color-night: #070b14;         /* near-black navy background */
+  --color-night-card: #0f172a;    /* cards / panels */
+  --color-glow: #22d3ee;          /* cyan accent on dark */
+  --color-term: #4ade80;          /* soft terminal green, small highlights only */
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+h1, h2, h3 { font-family: var(--font-mono); letter-spacing: -0.01em; }
+::selection { background: color-mix(in srgb, var(--color-glow) 35%, transparent); }
+
+/* Keyboard focus: visible cyan outline */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+.dark :focus-visible { outline-color: var(--color-glow); }
+
+/* Faint grid behind the hero, fading out at the edges */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-accent) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 10%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.dark .tech-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-glow) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-glow) 7%, transparent) 1px, transparent 1px);
+}
+
+/* Blinking block cursor after the greeting */
+.caret {
+  display: inline-block; width: 0.55em; height: 0.9em; margin-left: 0.12em;
+  vertical-align: -0.08em; background: var(--color-accent); animation: blink 1.1s steps(1) infinite;
+}
+.dark .caret { background: var(--color-glow); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Terminal lines appear one after another */
+.term-line { opacity: 0; animation: termIn .35s ease forwards; }
+@keyframes termIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Gentle fade-in on scroll */
+.fade { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.fade.show { opacity: 1; transform: none; }
+.no-js .fade { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade, .term-line { opacity: 1; transform: none; transition: none; animation: none; }
+  .caret { animation: none; }
+}

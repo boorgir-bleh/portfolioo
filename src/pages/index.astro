@@ -1,0 +1,280 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import TerminalCard from '../components/TerminalCard.astro';
+import { getLeetCodeStats } from '../lib/leetcode';
+
+import site from '../data/site.json';
+import experience from '../data/experience.json';
+import projects from '../data/projects.json';
+import skills from '../data/skills.json';
+import education from '../data/education.json';
+import certifications from '../data/certifications.json';
+import achievements from '../data/achievements.json';
+import notes from '../data/notes.json';
+
+const year = new Date().getFullYear();
+const lc = await getLeetCodeStats(site.socials.leetcode, site.leetcodeSolved);
+const firstName = site.name.split(' ')[0].toLowerCase();
+// First six skills (across groups) for the About list
+const topSkills = skills.flatMap((g) => g.items).slice(0, 6);
+// Icons for skill groups: set "icon" in skills.json to one of these names
+const skillIcons = {
+  code: 'M11 9l-7 7 7 7M21 9l7 7-7 7',
+  spark: 'M16 3v8M16 21v8M3 16h8M21 16h8M8 8l4 4M20 20l4 4M24 8l-4 4M12 20l-4 4',
+  layers: 'M16 4l12 6-12 6-12-6zM4 16l12 6 12-6M4 22l12 6 12-6',
+  wrench: 'M20 5a6 6 0 00-6 8L5 22l5 5 9-9a6 6 0 008-6l-4 4-4-1-1-4z',
+};
+const card = 'rounded-2xl bg-white/60 dark:bg-night-card border border-accent/15 dark:border-accent-soft/15';
+const muted = 'text-ink/70 dark:text-paper/70';
+const accent = 'text-accent dark:text-glow';
+const socials = [
+  ['GitHub', site.socials.github],
+  ['LinkedIn', site.socials.linkedin],
+  ['LeetCode', site.socials.leetcode],
+  ['Email', `mailto:${site.email}`],
+];
+---
+
+<Layout>
+  <Nav />
+
+  <main id="main" class="max-w-5xl mx-auto px-5">
+
+    <!-- 1. Introduction and contact -->
+    <section id="intro" class="relative min-h-[calc(100svh-4rem)] py-12 grid md:grid-cols-[1.15fr_1fr] gap-10 items-center">
+      <div aria-hidden="true" class="tech-grid pointer-events-none absolute inset-y-0 -inset-x-40 -z-10"></div>
+      <div>
+        <p class="font-mono text-sm text-green-700 dark:text-term mb-4">&gt; hello world_</p>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight leading-tight">
+          hi, <span class="font-extrabold text-accent dark:text-glow">{firstName}</span> here.<span class="caret" aria-hidden="true"></span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-ink/80 dark:text-paper/75">{site.headline}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#contact" class="inline-flex items-center gap-2 border-2 border-accent text-accent dark:border-glow dark:text-glow px-5 py-2.5 rounded-xl font-bold hover:bg-accent/10 dark:hover:bg-glow/10">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+            Say hello
+          </a>
+          <a href={site.resume} download class="inline-flex items-center gap-2 bg-accent text-paper dark:bg-glow dark:text-night dark:hover:bg-glow/85 px-5 py-3 rounded-xl font-bold hover:bg-accent-hover">⤓ Resume</a>
+        </div>
+        <SocialIcons class="mt-6 -ml-2" />
+      </div>
+      <div class="flex justify-center">
+        <TerminalCard />
+      </div>
+    </section>
+
+    <!-- About: bio, a few technologies, photo and LeetCode stats -->
+    <section id="about" class="fade py-12">
+      <SectionHeading>About me</SectionHeading>
+      <div class="mt-8 grid md:grid-cols-[1.5fr_1fr] gap-10 items-start">
+        <div class="leading-relaxed text-ink/80 dark:text-paper/80">
+          <p>{site.bio}</p>
+          <p class="mt-5">Here are some technologies I've been working with:</p>
+          <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
+            {topSkills.map((s) => (
+              <li class="flex items-center gap-2"><span class="text-accent dark:text-glow text-xs" aria-hidden="true">▸</span>{s}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex flex-col items-center gap-5">
+          {site.photo
+            ? <img src={site.photo} alt={`Photo of ${site.name}`} class="w-56 md:w-64 aspect-[4/5] rounded-2xl object-cover shadow-xl shadow-accent/20 ring-2 ring-accent dark:ring-glow/60" />
+            : <div class={`w-56 h-56 md:w-64 md:h-64 rounded-2xl ring-2 ring-accent dark:ring-glow/60 bg-paper-deep dark:bg-night-card flex items-center justify-center text-sm ${muted}`}>[Your photo]</div>}
+          <a href={site.socials.leetcode} target="_blank" rel="noopener" class={`w-full max-w-64 p-4 text-center ${card} hover:border-accent dark:hover:border-glow`}>
+            <p class={`text-xs uppercase tracking-wide font-medium ${accent}`}>LeetCode</p>
+            <p class="text-3xl font-extrabold font-mono">{lc.all}</p>
+            <p class={`text-sm ${muted}`}>problems solved</p>
+            {lc.easy !== undefined && (
+              <p class="mt-2 text-xs font-mono flex justify-center gap-3">
+                <span class="text-green-700 dark:text-term">{lc.easy} easy</span>
+                <span class="text-amber-600 dark:text-amber-400">{lc.medium} med</span>
+                <span class="text-red-600 dark:text-red-400">{lc.hard} hard</span>
+              </p>
+            )}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="fade mb-16 rounded-2xl bg-paper-deep dark:bg-night-card p-6 md:p-8">
+      <h2 class="text-2xl font-extrabold">Say hello</h2>
+      <p class={`text-sm mt-1 ${muted}`}>Drop a message and I'll get back to you.</p>
+      <!-- Netlify Forms picks this up automatically when deployed -->
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mt-5 grid md:grid-cols-2 gap-4">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden"><label>Leave this empty <input name="bot-field" /></label></p>
+        <label class="text-sm font-medium">Name
+          <input required name="name" autocomplete="name" class="mt-1 w-full rounded-lg border border-accent/30 bg-paper dark:bg-night px-3 py-2" />
+        </label>
+        <label class="text-sm font-medium">Email
+          <input required type="email" name="email" autocomplete="email" class="mt-1 w-full rounded-lg border border-accent/30 bg-paper dark:bg-night px-3 py-2" />
+        </label>
+        <label class="text-sm font-medium md:col-span-2">Message
+          <textarea required name="message" rows="3" class="mt-1 w-full rounded-lg border border-accent/30 bg-paper dark:bg-night px-3 py-2"></textarea>
+        </label>
+        <button type="submit" class="md:col-span-2 justify-self-start bg-accent text-paper dark:bg-glow dark:text-night dark:hover:bg-glow/85 px-5 py-2.5 rounded-xl font-bold hover:bg-accent-hover">Send message</button>
+      </form>
+    </section>
+
+    <!-- 2. Experience -->
+    <section id="experience" class="fade py-12">
+      <SectionHeading>Experience</SectionHeading>
+      <ol class="mt-8 border-l-2 border-accent/30 pl-6 space-y-8">
+        {experience.map((job, i) => (
+          <li class="relative">
+            <span aria-hidden="true" class={`absolute -left-[33px] top-1.5 w-4 h-4 rounded-full ${i === 0 ? 'bg-accent' : 'border-2 border-accent bg-paper dark:bg-night'}`}></span>
+            <h3 class="text-lg font-bold">{job.role} · {job.org}</h3>
+            <p class={`text-sm font-medium ${accent}`}>{job.dates}</p>
+            <ul class="mt-2 list-disc pl-5 space-y-1 text-ink/80 dark:text-paper/80">
+              {job.points.map((p) => <li>{p}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- 3. Projects -->
+    <section id="projects" class="fade py-12">
+      <SectionHeading>Projects</SectionHeading>
+      <div class="mt-8 grid md:grid-cols-2 gap-5">
+        {projects.map((p, i) => (
+          <article class={`${card} overflow-hidden flex flex-col transition hover:-translate-y-1 hover:border-accent dark:hover:border-glow/60 ${i === projects.length - 1 && projects.length % 2 === 1 ? 'md:col-span-2' : ''}`}>
+            <!-- terminal-style title bar -->
+            <div class="flex items-center gap-2 px-4 py-2.5 border-b border-accent/15 dark:border-glow/10 bg-paper-deep/50 dark:bg-night/60 font-mono text-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-400/80" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-yellow-400/80" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-green-400/80" aria-hidden="true"></span>
+              <span class={`ml-2 truncate ${muted}`}>~/projects/{p.slug}</span>
+              {p.status && <span class="ml-auto shrink-0 text-green-700 dark:text-term">● {p.status}</span>}
+            </div>
+            {p.image && <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" class="h-44 w-full object-cover" />}
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-lg font-bold">{p.title}</h3>
+              <p class="mt-2 text-sm text-ink/80 dark:text-paper/80">{p.description}</p>
+              <ul class="mt-4 space-y-1.5 text-sm flex-1">
+                {p.highlights.map((h) => (
+                  <li class="flex gap-2"><span class={`text-xs mt-1 ${accent}`} aria-hidden="true">▸</span><span class="text-ink/75 dark:text-paper/70">{h}</span></li>
+                ))}
+              </ul>
+              <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <ul class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs" aria-label="Tech used">
+                  {p.tech.map((t) => <li class={accent}>#{t.toLowerCase().replace(/\s+/g, '-')}</li>)}
+                </ul>
+                <div class={`ml-auto flex gap-4 text-sm font-bold font-mono ${accent}`}>
+                  {p.github && <a href={p.github} target="_blank" rel="noopener" class="hover:underline">code ↗<span class="sr-only"> for {p.title}</span></a>}
+                  {p.live && <a href={p.live} target="_blank" rel="noopener" class="hover:underline">live ↗<span class="sr-only"> for {p.title}</span></a>}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Technical skills -->
+    <section id="skills" class="fade py-12">
+      <SectionHeading>Technical skills</SectionHeading>
+      <div class="mt-8 grid sm:grid-cols-2 gap-5">
+        {skills.map((g) => (
+          <div class={`${card} p-6 transition hover:-translate-y-1 hover:border-accent`}>
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-accent text-paper dark:bg-glow dark:text-night dark:hover:bg-glow/85 flex items-center justify-center" aria-hidden="true">
+                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={skillIcons[g.icon as keyof typeof skillIcons] ?? skillIcons.code} />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-lg font-bold leading-tight">{g.group}</h3>
+                <p class={`text-xs ${muted}`}>{g.items.length} {g.items.length === 1 ? 'skill' : 'skills'}</p>
+              </div>
+            </div>
+            <div class="my-4 border-t border-dashed border-accent/25 dark:border-accent-soft/20"></div>
+            <ul class="flex flex-wrap gap-2 text-sm font-medium">
+              {g.items.map((s) => (
+                <li class="px-3 py-1.5 rounded-lg bg-accent-soft text-accent dark:bg-glow/10 dark:text-glow dark:ring-1 dark:ring-glow/30">{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. Education -->
+    <section id="education" class="fade py-12">
+      <SectionHeading>Education</SectionHeading>
+      <div class="mt-8 grid md:grid-cols-3 gap-5">
+        {education.map((e, i) => (
+          <div class={`rounded-2xl p-5 ${i === 0 ? 'border-2 border-accent' : 'border border-accent/30 dark:border-accent-soft/25'}`}>
+            <p class={`text-xs uppercase font-medium ${accent}`}>{e.level}</p>
+            <h3 class="font-bold mt-1">{e.name}</h3>
+            <p class={`text-sm mt-1 ${muted}`}>{e.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 6. Certifications: thumbnail, click downloads the PDF -->
+    <section id="certifications" class="fade py-12">
+      <SectionHeading>Certifications</SectionHeading>
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+        {certifications.map((c) => (
+          <div class={`group ${card} p-3 hover:border-accent dark:hover:border-glow`}>
+            <a href={c.file} download aria-label={`Download ${c.name} certificate (PDF)`}>
+              {c.thumbnail
+                ? <img src={c.thumbnail} alt="" loading="lazy" class="aspect-[4/3] w-full object-cover object-top rounded-lg bg-white" />
+                : <div class={`aspect-[4/3] rounded-lg bg-paper-deep dark:bg-night flex items-center justify-center text-xs ${muted}`}>[Thumbnail]</div>}
+            </a>
+            <p class="mt-2 text-sm font-bold">{c.name}</p>
+            <p class={`text-xs ${muted}`}>{c.issuer} · {c.year}</p>
+            <div class={`mt-1 flex gap-3 text-xs font-bold ${accent}`}>
+              <a href={c.file} download class="hover:underline">⤓ Download PDF</a>
+              {c.verify && <a href={c.verify} target="_blank" rel="noopener" class="hover:underline">Verify ↗</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 7. Achievements -->
+    <section id="achievements" class="fade py-12">
+      <SectionHeading>Achievements</SectionHeading>
+      <div class="mt-8 grid md:grid-cols-2 gap-6">
+        {[['Co-curricular', achievements.cocurricular], ['Extracurricular', achievements.extracurricular]].map(([label, items]) => (
+          <div class="rounded-2xl bg-paper-deep dark:bg-night-card p-6">
+            <h3 class="text-xl font-bold">{label as string}</h3>
+            <ul class="mt-3 space-y-3">
+              {(items as typeof achievements.cocurricular).map((a) => (
+                <li><p class="font-bold">{a.title}</p>{(a.year || a.note) && <p class={`text-sm ${muted}`}>{[a.year, a.note].filter(Boolean).join(" · ")}</p>}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Notes / blog -->
+    <section id="notes" class="fade py-12">
+      <SectionHeading>Notes</SectionHeading>
+      <ul class="mt-6 divide-y divide-accent/15">
+        {notes.map((n) => (
+          <li class="py-3 flex justify-between gap-4">
+            <a href={n.url} class="font-bold hover:text-accent dark:hover:text-glow">{n.title}</a>
+            <span class={`text-sm shrink-0 ${muted}`}>{n.date}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="mt-12 border-t border-accent/15">
+    <div class="max-w-5xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <p>© {year} {site.name} <span aria-hidden="true" class="font-mono text-accent dark:text-glow">&lt;/&gt;</span></p>
+      <ul class="flex gap-4 font-medium">
+        {socials.slice(0, 3).map(([label, href]) => <li><a href={href} target="_blank" rel="noopener">{label}</a></li>)}
+      </ul>
+    </div>
+  </footer>
+</Layout>

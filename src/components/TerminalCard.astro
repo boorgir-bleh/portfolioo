@@ -1,0 +1,36 @@
+---
+// Hero visual: a terminal window whose lines "type" in one after another
+import site from '../data/site.json';
+import skills from '../data/skills.json';
+
+const name = site.name.toLowerCase();
+const skillList = skills.flatMap((g) => g.items).slice(0, 4).join('  ');
+const lines: { kind: 'cmd' | 'out' | 'status'; text: string }[] = [
+  { kind: 'cmd', text: 'whoami' },
+  { kind: 'out', text: name },
+  { kind: 'cmd', text: 'cat role.txt' },
+  { kind: 'out', text: site.headline.toLowerCase() },
+  { kind: 'cmd', text: 'ls skills/' },
+  { kind: 'out', text: skillList },
+  { kind: 'cmd', text: 'echo $STATUS' },
+  { kind: 'status', text: site.status },
+];
+---
+
+<div class="w-full max-w-md rounded-xl border border-accent/25 dark:border-glow/20 bg-white/70 dark:bg-night-card/80 shadow-2xl shadow-accent/10 dark:shadow-glow/10 backdrop-blur font-mono text-sm overflow-hidden" role="img" aria-label={`Terminal: ${name}, ${site.headline}. ${site.status}.`}>
+  <div class="flex items-center gap-2 px-4 py-3 border-b border-accent/15 dark:border-glow/10">
+    <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
+    <span class="w-3 h-3 rounded-full bg-yellow-400/80"></span>
+    <span class="w-3 h-3 rounded-full bg-green-400/80"></span>
+    <span class="ml-3 text-xs text-ink/50 dark:text-paper/40">~/{name.split(' ')[0]}</span>
+  </div>
+  <div class="p-5 space-y-1.5 leading-relaxed" aria-hidden="true">
+    {lines.map((l, i) => (
+      <p class="term-line break-words" style={`animation-delay: ${0.3 + i * 0.35}s`}>
+        {l.kind === 'cmd' && <><span class="text-green-700 dark:text-term">❯</span> <span class="text-ink dark:text-paper">{l.text}</span></>}
+        {l.kind === 'out' && <span class="text-ink/70 dark:text-paper/65">{l.text}</span>}
+        {l.kind === 'status' && <span class="text-accent dark:text-glow">● {l.text}</span>}
+      </p>
+    ))}
+  </div>
+</div>

@@ -1,0 +1,16 @@
+﻿{
+  "name": "Janhavi Kokaje",
+  "headline": "CS junior building AI systems end-to-end",
+  "bio": "I'm a Computer Science junior (class of '27) at Vishwakarma Institute of Technology, Pune, building AI systems end-to-end. Right now I'm developing LLM and RAG workflows for aerospace applications at Eaton; before that I shipped a voice-enabled mental health assistant and a database portal delivered to a government client. I'm looking for software / AI engineering internships where working code meets real users.",
+  "photo": "/images/photo.jpg",
+  "resume": "/resume.pdf",
+  "email": "janhavikokaje@gmail.com",
+  "socials": {
+    "github": "https://github.com/boorgir-bleh",
+    "linkedin": "https://www.linkedin.com/in/janhavi-kokaje-508347318",
+    "leetcode": "https://leetcode.com/u/janhavi1110/"
+  },
+  "leetcodeSolved": "51",
+  "status": "open to software / AI internships"
+}
+

@@ -1,0 +1,20 @@
+[
+  {
+    "role": "AI Intern",
+    "org": "Aerospace FMC, Eaton Corporation",
+    "dates": "Jul 2026 – Present",
+    "points": [
+      "Developing a RAG-based tool over aerospace documents using Python and Ollama.",
+      "Building LLM automation workflows with prompt engineering."
+    ]
+  },
+  {
+    "role": "Technical Content Writer",
+    "org": "CodeRobo.ai",
+    "dates": "2024",
+    "points": [
+      "Authored storytelling-based technical blogs teaching programming concepts to kids.",
+      "Translated complex STEM concepts into narratives, a skill I now use daily when documenting and presenting technical work."
+    ]
+  }
+]
