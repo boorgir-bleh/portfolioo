@@ -1,10 +1,10 @@
 ---
 // Small icon links: email, GitHub, LinkedIn, LeetCode
 import site from '../data/site.json';
+import EmailMenu from './EmailMenu.astro';
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 const links = [
-  { label: 'Email', href: `mailto:${site.email}`, kind: 'mail' },
   { label: 'GitHub', href: site.socials.github, kind: 'github' },
   { label: 'LinkedIn', href: site.socials.linkedin, kind: 'linkedin' },
   { label: 'LeetCode', href: site.socials.leetcode, kind: 'leetcode' },
@@ -12,6 +12,7 @@ const links = [
 ---
 
 <ul class={`flex items-center gap-1 ${cls}`} aria-label="Social links">
+  <li><EmailMenu variant="icon" /></li>
   {links.map((l) => (
     <li>
       <a

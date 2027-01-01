@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import SocialIcons from '../components/SocialIcons.astro';
 import TerminalCard from '../components/TerminalCard.astro';
+import EmailMenu from '../components/EmailMenu.astro';
 import { getLeetCodeStats } from '../lib/leetcode';
 
 import site from '../data/site.json';
@@ -111,41 +112,10 @@ const socials = [
           <p class="font-mono text-sm text-green-700 dark:text-term">$ ./contact --janhavi</p>
           <h2 class="mt-2 text-2xl font-extrabold">Say hello</h2>
           <p class={`mt-2 ${muted}`}>Internship, full-time role, project idea, or just a question: drop a message and I'll get back to you.</p>
-          <details id="emailMenu" class="relative mt-4 inline-block">
-            <summary class={`list-none cursor-pointer inline-flex items-center gap-2 rounded-lg border border-accent/30 dark:border-glow/30 px-3 py-2 font-mono text-sm hover:bg-accent/10 dark:hover:bg-glow/10 [&::-webkit-details-marker]:hidden ${accent}`}>
-              <span>{site.email}</span><span aria-hidden="true" class={`text-xs ${muted}`}>✉ write ▾</span>
-            </summary>
-            <ul class="absolute z-20 mt-2 w-60 overflow-hidden rounded-xl border border-accent/20 dark:border-glow/20 bg-paper dark:bg-night-card shadow-lg font-mono text-sm">
-              {[
-                ['Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`],
-                ['Outlook', `https://outlook.live.com/mail/0/deeplink/compose?to=${site.email}`],
-                ['Yahoo Mail', `https://compose.mail.yahoo.com/?to=${site.email}`],
-                ['Mail app', `mailto:${site.email}`],
-              ].map(([label, href]) => (
-                <li><a href={href} target={href.startsWith('mailto') ? undefined : '_blank'} rel="noopener" class="block px-4 py-2.5 hover:bg-accent/10 dark:hover:bg-glow/10">{label} ↗</a></li>
-              ))}
-              <li class="border-t border-accent/15"><button type="button" id="copyEmail" data-email={site.email} class="w-full text-left px-4 py-2.5 hover:bg-accent/10 dark:hover:bg-glow/10"><span id="copyLabel">⧉ Copy address</span></button></li>
-            </ul>
-          </details>
-          <span id="copyStatus" class="sr-only" aria-live="polite"></span>
-          <script>
-            const menu = document.getElementById('emailMenu') as HTMLDetailsElement | null;
-            const btn = document.getElementById('copyEmail');
-            const label = document.getElementById('copyLabel');
-            const status = document.getElementById('copyStatus');
-            document.addEventListener('click', (e) => { if (menu?.open && !menu.contains(e.target as Node)) menu.open = false; });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
-            btn?.addEventListener('click', async () => {
-              const email = btn.dataset.email ?? '';
-              try { await navigator.clipboard.writeText(email); } catch { window.prompt('Copy my email:', email); return; }
-              if (label) label.textContent = '✓ Copied!';
-              if (status) status.textContent = 'Email address copied';
-              setTimeout(() => { if (label) label.textContent = '⧉ Copy address'; }, 2000);
-            });
-          </script>
+          <EmailMenu class="mt-4" />
         </div>
         <!-- Netlify Forms picks this up automatically when deployed -->
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="grid sm:grid-cols-2 gap-4">
+        <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" class="grid sm:grid-cols-2 gap-4">
           <input type="hidden" name="form-name" value="contact" />
           <p class="hidden"><label>Leave this empty <input name="bot-field" /></label></p>
           <label class={`font-mono text-xs ${muted}`}>name
@@ -309,7 +279,7 @@ const socials = [
             <span aria-hidden="true" class="flex gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-red-400/80"></i><i class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></i><i class="w-2.5 h-2.5 rounded-full bg-green-400/80"></i></span>
             <span class={`ml-2 font-mono text-xs ${muted}`}>~/slam-book/new-entry.txt</span>
           </div>
-          <form name="slambook" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="grid sm:grid-cols-2 gap-4 p-6">
+          <form name="slambook" method="POST" action="/signed/" data-netlify="true" netlify-honeypot="bot-field" class="grid sm:grid-cols-2 gap-4 p-6">
             <input type="hidden" name="form-name" value="slambook" />
             <p class="hidden"><label>Leave this empty <input name="bot-field" /></label></p>
             <label class={`font-mono text-xs ${muted}`}>your name
