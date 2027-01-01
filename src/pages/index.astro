@@ -279,7 +279,7 @@ const socials = [
             <span aria-hidden="true" class="flex gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-red-400/80"></i><i class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></i><i class="w-2.5 h-2.5 rounded-full bg-green-400/80"></i></span>
             <span class={`ml-2 font-mono text-xs ${muted}`}>~/slam-book/new-entry.txt</span>
           </div>
-          <form name="slambook" method="POST" action="/signed/" data-netlify="true" netlify-honeypot="bot-field" class="grid sm:grid-cols-2 gap-4 p-6">
+          <form name="slambook" method="POST" action="/signed/" data-netlify="true" data-netlify-recaptcha="true" netlify-honeypot="bot-field" class="grid sm:grid-cols-2 gap-4 p-6">
             <input type="hidden" name="form-name" value="slambook" />
             <p class="hidden"><label>Leave this empty <input name="bot-field" /></label></p>
             <label class={`font-mono text-xs ${muted}`}>your name
@@ -300,6 +300,7 @@ const socials = [
             <label class={`font-mono text-xs sm:col-span-2 ${muted}`}>your note, a memory, or some advice
               <textarea required name="note" rows="4" maxlength="800" class={inputCls}></textarea>
             </label>
+            <div class="sm:col-span-2" data-netlify-recaptcha="true"></div>
             <button type="submit" class={btnCls}>sign the slam book ✎</button>
           </form>
         </div>
