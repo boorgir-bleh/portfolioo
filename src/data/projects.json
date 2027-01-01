@@ -1,5 +1,28 @@
 [
   {
+    "title": "Blush: Document Q&A (RAG)",
+    "slug": "blush-doc-qa",
+    "status": "working · desktop + web",
+    "description": "Ask questions about your own PDFs, Word, PowerPoint, Excel and text files, and get short answers that cite the exact passage they came from.",
+    "highlights": [
+      "RAG pipeline built from scratch: structure-aware loaders, 500/50 chunking, local Nomic Embed vectors in ChromaDB",
+      "Answers only from retrieved text with clickable [chunk N] citations; a measured 0.58 score cutoff says \"I don't know\" instead of guessing",
+      "Evaluated on a 26-question test set: 19/20 right passages ranked first, MRR 0.96",
+      "PySide6 desktop app and a FastAPI website with per-visitor isolation, rate limits, upload checks and a strict CSP"
+    ],
+    "tech": [
+      "Python",
+      "RAG",
+      "ChromaDB",
+      "Gemini API",
+      "FastAPI",
+      "PySide6"
+    ],
+    "github": "",
+    "live": "",
+    "image": ""
+  },
+  {
     "title": "AI Mental Health Assistant",
     "slug": "mental-health-assistant",
     "status": "shipped",
@@ -35,26 +58,6 @@
       "REST APIs"
     ],
     "github": "",
-    "live": "",
-    "image": ""
-  },
-  {
-    "title": "Developer Portfolio",
-    "slug": "portfolio",
-    "status": "building",
-    "description": "This site: a fast, accessible personal portfolio with a terminal-inspired design, driven entirely by JSON content files.",
-    "highlights": [
-      "Static Astro site styled with Tailwind CSS, dark/light themes, keyboard-friendly navigation",
-      "Live LeetCode stats fetched at build time, with an offline fallback",
-      "Netlify Forms contact form; deploys automatically from GitHub"
-    ],
-    "tech": [
-      "Astro",
-      "Tailwind CSS",
-      "TypeScript",
-      "Netlify"
-    ],
-    "github": "https://github.com/boorgir-bleh/portfolioo",
     "live": "",
     "image": ""
   }

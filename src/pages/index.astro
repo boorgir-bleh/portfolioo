@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -13,7 +13,6 @@ import skills from '../data/skills.json';
 import education from '../data/education.json';
 import certifications from '../data/certifications.json';
 import achievements from '../data/achievements.json';
-import notes from '../data/notes.json';
 
 const year = new Date().getFullYear();
 const lc = await getLeetCodeStats(site.socials.leetcode, site.leetcodeSolved);
@@ -205,7 +204,7 @@ const socials = [
     <!-- 5. Education -->
     <section id="education" class="fade py-12">
       <SectionHeading>Education</SectionHeading>
-      <div class="mt-8 grid md:grid-cols-3 gap-5">
+      <div class={`mt-8 grid gap-5 ${education.length > 1 ? "md:grid-cols-3" : "max-w-2xl"}`}>
         {education.map((e, i) => (
           <div class={`rounded-2xl p-5 ${i === 0 ? 'border-2 border-accent' : 'border border-accent/30 dark:border-accent-soft/25'}`}>
             <p class={`text-xs uppercase font-medium ${accent}`}>{e.level}</p>
@@ -255,18 +254,6 @@ const socials = [
       </div>
     </section>
 
-    <!-- Notes / blog -->
-    <section id="notes" class="fade py-12">
-      <SectionHeading>Notes</SectionHeading>
-      <ul class="mt-6 divide-y divide-accent/15">
-        {notes.map((n) => (
-          <li class="py-3 flex justify-between gap-4">
-            <a href={n.url} class="font-bold hover:text-accent dark:hover:text-glow">{n.title}</a>
-            <span class={`text-sm shrink-0 ${muted}`}>{n.date}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
   </main>
 
   <footer class="mt-12 border-t border-accent/15">
